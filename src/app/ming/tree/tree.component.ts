@@ -5,11 +5,10 @@ import { RouterModule } from "@angular/router";
 import * as d3 from "d3";
 
 import { MESSAGE } from "src/app/constants";
-import { NameValueChildren } from "src/app/ming/ming.models";
+import { FamilyMember, NameValueChildren, normFamilyMember } from "src/app/ming/ming.models";
 import { DocumentTitleService } from "src/app/services/common.service";
 import { FamilyService } from "src/app/ming/services/family.service";
 import { SubMaterialModule } from "src/app/sub-material/sub-material.module";
-import { getCache, setCache, cache } from "src/app/cacheHelper"
 
 // D3 类型声明
 interface NameValueChildrenData {
@@ -114,7 +113,14 @@ export class MingTreeComponent implements OnInit {
 			.attr("cursor", "pointer")
 			.attr("pointer-events", "all");
 
-		const obj2str = (obj) => Object.entries(obj).map((kv) => `${kv[0]}: ${kv[1]}`).join('\n');
+		/** preview the profile entry */
+		const pp = (profile: FamilyMember) => {
+			if (profile?.title === "皇帝" || profile?.title === "南明皇帝") {
+				return `${profile.title.length === 2 ? '明' : '南明'}${profile.spread?.['庙号']}，年号${profile.spread?.['年号']}，在位时间${profile.spread?.['在位时间']}。\n${profile.summary}`;
+			} else {
+				return `${profile.spread?.['封号']}，生卒${profile.spread?.['生卒']}\n${profile.summary}`;
+			}
+		};
 		const update = (event: MouseEvent | null, source: HierarchyNode) => {
 			const duration = event?.altKey ? 2500 : 250; // hold the alt key to slow down the transition
 			const nodes = root.descendants().reverse();
@@ -158,7 +164,8 @@ export class MingTreeComponent implements OnInit {
 				})
 				.on("mouseenter", async (event: MouseEvent, d: HierarchyNode) => {
 					const data = await this._familySvc.getFamilyMember(+d.data.value);
-					(event.target as HTMLElement).lastElementChild.textContent = obj2str(data);
+					normFamilyMember(data);
+					(event.target as HTMLElement).lastElementChild.textContent = pp(data);
 				});
 			nodeEnter
 				.append("circle")
@@ -242,8 +249,11 @@ export class MingTreeComponent implements OnInit {
 		root.descendants().forEach((d: HierarchyNode, i: number) => {
 			d.id = i;
 			d._children = d.children;
-			// set `children` as null to collapse the node
-			// if (d.depth) d.children = null;	
+			// set `d.children` as null to collapse the node
+			const emperor = d.children?.findIndex((dd: HierarchyNode) => dd.data.tag === '皇帝') !== -1;
+			if (!emperor) {
+				d.children = null;
+			}
 		});
 
 		update(null, root);

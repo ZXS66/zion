@@ -5,11 +5,11 @@
 const today = new Date();
 
 export const environment = {
-  production: false,
-  builtTime: `${today.getFullYear()}.${(today.getMonth() + 1)}.${today.getDate()}`,
-  locale: "en",
-  host: "https://localhost:4200",
-  apiToken: "I'm blind, not dead.",
+	production: false,
+	builtTime: `${today.getFullYear()}/${(today.getMonth() + 1)}/${today.getDate()}`,
+	locale: "en",
+	host: "https://localhost:4200",
+	apiToken: "I'm blind, not dead.",
 };
 
 /*

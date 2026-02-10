@@ -1,32 +1,35 @@
 <h3>Sitemap</h3>
 
 <mat-list>
-    <ng-container *ngFor="let item of sitemap">
-        <ng-container *ngIf="item.children?.length">
-            <!-- group of links -->
-            <div mat-subheader>
-                {{item.name}}
-                <span *ngIf="item.introduction?.length" class="italic">
-                    - {{item.introduction}}
-                </span>
-            </div>
-            <mat-list-item *ngFor="let child of item.children" mat-button [routerLink]="child.link">
-                <!-- links of the group -->
-                <fa-icon *ngIf="child.icon" matListItemIcon [icon]="child.icon"></fa-icon>
-                <fa-icon *ngIf="!(child.icon)" matListItemIcon [icon]="noIcon"></fa-icon>
-                <div matListItemTitle>{{child.title||child.link}}</div>
-                <div matListItemLine>{{child.introduction}}</div>
-            </mat-list-item>
-            <mat-divider></mat-divider>
-        </ng-container>
-        <mat-list-item *ngIf="!(item.children?.length)">
-            <!-- just a link -->
-            <a matListItemIcon mat-fab [routerLink]="item.link">
-              <fa-icon *ngIf="item.icon" [icon]="item.icon"></fa-icon>
-              <fa-icon *ngIf="!(item.icon)" [icon]="noIcon"></fa-icon>
-            </a>
-            <div matListItemTitle>{{item.title||item.link}}</div>
-            <div matListItemLine>{{item.introduction}}</div>
-        </mat-list-item>
-    </ng-container>
+	@for (item of sitemap; track item.name; let i=$index){
+	@if (i!==0){
+	<mat-divider></mat-divider>
+	}
+	@if ($any(item)?.children.length){
+	<!-- group of links -->
+	<div mat-subheader>
+		{{item.name}}
+		@if (item.introduction.length) {
+		<span class="italic">- {{item.introduction}}</span>
+		}
+	</div>
+	@for (child of $any(item).children; track child.name){
+	<ng-container *ngTemplateOutlet="itemTemplate; context:{item: child}"></ng-container>
+	}
+	} @else {
+	<!-- just a normal link -->
+	<ng-container *ngTemplateOutlet="itemTemplate; context:{item}"></ng-container>
+	}}
 </mat-list>
+
+<ng-template #itemTemplate let-item="item">
+	<mat-list-item mat-button [routerLink]="item.link">
+		@if (item.icon) {
+		<fa-icon matListItemIcon [icon]="item.icon"></fa-icon>
+		} @else {
+		<fa-icon matListItemIcon [icon]="noIcon"></fa-icon>
+		}
+		<div matListItemTitle>{{item.name||item.link}}</div>
+		<div matListItemLine>{{item.introduction}}</div>
+	</mat-list-item>
+</ng-template>

@@ -1,19 +1,19 @@
 article {
-  width: 90vw;
-  margin: 0 auto;
+	width: 90vw;
+	margin: 0 auto;
 }
 
 article section {
-  min-height: 90vh;
-  margin: 2em auto;
+	min-height: 90vh;
+	margin: 2em auto;
 }
 
 article footer a {
-  text-decoration: none;
+	text-decoration: none;
 }
 
 @media print {
-  article footer {
-    display: none;
-  }
+	article footer {
+		display: none;
+	}
 }

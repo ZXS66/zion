@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 
 import { MESSAGE } from "src/app/constants";
@@ -12,7 +13,7 @@ import { SubMaterialModule } from "src/app/sub-material/sub-material.module";
 	selector: "ming-hierarchy",
 	templateUrl: "./hierarchy.component.html",
 	styleUrls: ["../common.component.css"],
-	imports: [CommonModule, SubMaterialModule, RouterModule],
+	imports: [CommonModule, FormsModule, SubMaterialModule, RouterModule],
 })
 export class MingHierarchyComponent implements OnInit {
 	pageTitle = "明朝皇室成员图";
