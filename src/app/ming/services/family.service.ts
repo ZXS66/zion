@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
+import { lastValueFrom } from "rxjs";
 
 import { FamilyMember, NameValueChildren, NameValueTag } from "src/app/ming/ming.models";
 import { API_BASE_URL, API_TOKEN } from "src/app/constants";
@@ -12,10 +13,12 @@ export class FamilyService {
 	private async _get<T>(url: string): Promise<T> {
 		let result = await getCache<T>(url);
 		if (!result) {
-			result = await this.http.get<T>(url, {
-				headers: { "Content-Type": "application/json", "x-token": API_TOKEN },
-				responseType: "json",
-			}).toPromise();
+			result = await lastValueFrom(
+				this.http.get<T>(url, {
+					headers: { "Content-Type": "application/json", "x-token": API_TOKEN },
+					responseType: "json",
+				})
+			);
 			setCache(result, url);
 		}
 		return result;
@@ -23,14 +26,16 @@ export class FamilyService {
 	private async _post<T>(url: string, body: Object = null): Promise<T> {
 		// removeCache(url);
 		clearCache();
-		return await this.http.post<T>(
-			url,
-			body == null ? null : JSON.stringify(body),
-			{
-				headers: { "Content-Type": "application/json", "x-token": API_TOKEN },
-				responseType: "json",
-			}
-		).toPromise();
+		return await lastValueFrom(
+			this.http.post<T>(
+				url,
+				body == null ? null : JSON.stringify(body),
+				{
+					headers: { "Content-Type": "application/json", "x-token": API_TOKEN },
+					responseType: "json",
+				}
+			)
+		);
 	}
 
 	searchFamilyMembers(

@@ -2,6 +2,11 @@
 <form (ngSubmit)="updateMember()">
 	<fieldset>
 		<legend>基础信息</legend>
+		<div>
+			@for (zi of member.name; track i; let i=$index) {
+			<a mat-button [href]="'https://www.zdic.net/hans/'+zi" target="_blank">{{zi}}</a>
+			}
+		</div>
 		@if (member.avatar_url && member.avatar_url.length > 0) {
 		<img [src]="member.avatar_url" alt="头像" width="300" [title]="member.avatar_url" />
 		}
@@ -12,14 +17,10 @@
 				[readonly]="!manipulationMode" />
 		</mat-form-field>
 		}
-		<mat-form-field>
+		<!-- <mat-form-field>
 			<mat-label>姓名</mat-label>
 			<input matInput [(ngModel)]="member.name" name="name" placeholder="朱元璋" required readonly />
-		</mat-form-field>
-		<mat-form-field>
-			<mat-label>拼音</mat-label>
-			<input matInput [(ngModel)]="member.pin_yin" name="pin_yin" placeholder="zhū yuán zhāng" readonly />
-		</mat-form-field>
+		</mat-form-field> -->
 		<mat-form-field>
 			<mat-label>性别</mat-label>
 			<mat-select name="gender" [(ngModel)]="member.gender" [disabled]="!manipulationMode">
